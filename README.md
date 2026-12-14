@@ -1,6 +1,6 @@
 # CampusCare — Student Self-Service Support Portal
 
-CampusCare is a student self-service welfare portal built for **ServiceNow Virtual Co-Innovation (Track 4 — Self-Service Support Portal)**.
+CampusCare is a student welfare portal built for **ServiceNow Virtual Co-Innovation Day**. It addresses **Track 4, Self-Service Support Portal**, by helping students find, request, and track support in one place.
 
 > The judges’ preview uses synthetic student records and sample policies.
 
