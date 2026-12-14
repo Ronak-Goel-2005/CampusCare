@@ -4,6 +4,8 @@ CampusCare is a student self-service welfare portal built for **ServiceNow Virtu
 
 > The judges’ preview uses synthetic student records and sample policies.
 
+[Open the CampusCare judges’ preview](https://campuscare-judges.vercel.app/support)
+
 Students can describe what they need in **Find the right service**, browse policies, and go directly to a campus request or financial scheme. **My support** shows the status of campus requests and financial applications in one place. The eligibility checker sits under Financial Support.
 
 ## Services

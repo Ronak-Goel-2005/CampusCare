@@ -6,8 +6,8 @@ CampusCare’s judges’ preview uses a Vercel frontend, a free Render web servi
 
 - Deploy the repository root with the free web service in `render.yaml`. It installs from `backend/requirements.txt` and starts with `python scripts/start_judges.py`.
 - Set `DATABASE_URL` to the private PostgreSQL URL for `campuscare_judges`, using the dedicated `campuscare_judges_app` login. Use a unique password and `sslmode=require`.
-- On first boot, `CAMPUSCARE_JUDGE_BOOTSTRAP_URL` references the existing instance’s private administrative connection. The startup script creates the dedicated database and login, then loads the sample data. Use distinct `SAMPLE_DATA_PASSWORD` and `SAMPLE_STAFF_PASSWORD` values for that first boot.
-- After provisioning, remove `CAMPUSCARE_JUDGE_BOOTSTRAP_URL` and both seed password variables from the web service. Subsequent boots use the scoped database URL. Keep JWT and signed-URL secrets on Render and set `CORS_ORIGINS` to the public frontend origin.
+- To bootstrap a fresh judges’ database, temporarily provide `CAMPUSCARE_JUDGE_BOOTSTRAP_URL` for the instance’s private administrative connection, using the Blueprint’s `fromDatabase.connectionString` reference. The startup script creates the dedicated database and login, then loads sample data using distinct `SAMPLE_DATA_PASSWORD` and `SAMPLE_STAFF_PASSWORD` values.
+- Remove all three setup variables after seeding. Subsequent boots use the scoped database URL. Keep JWT and signed-URL secrets on Render and set `CORS_ORIGINS` to the public frontend origin.
 
 Free Render web services can take about a minute to wake after inactivity. Their file storage is temporary, so use synthetic attachments and expect uploaded files to disappear after a restart or sleep. The PostgreSQL database holds the application records, and its lifetime follows the existing Render instance.
 

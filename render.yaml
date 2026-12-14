@@ -21,11 +21,7 @@ services:
         generateValue: true
       - key: DATABASE_URL
         sync: false
-      - key: CAMPUSCARE_JUDGE_BOOTSTRAP_URL
-        fromDatabase:
-          name: enterprise-it-copilot-demo-db
-          property: connectionString
-      - key: SAMPLE_DATA_PASSWORD
-        sync: false
-      - key: SAMPLE_STAFF_PASSWORD
-        sync: false
+      - key: DATABASE_POOL_SIZE
+        value: "3"
+      - key: DATABASE_MAX_OVERFLOW
+        value: "1"
