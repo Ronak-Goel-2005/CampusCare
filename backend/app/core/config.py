@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     )
     api_v1_prefix: str = "/api/v1"
 
-    # Primary MySQL connection string, e.g. mysql+pymysql://root:pass@127.0.0.1:3306/campuscare
+    # Hosted PostgreSQL or MySQL, with a local SQLite fallback for development.
     database_url: str = ""
     database_pool_size: int = Field(default=5, ge=1)
     database_max_overflow: int = Field(default=10, ge=0)
@@ -93,17 +93,22 @@ class Settings(BaseSettings):
 
     @property
     def db_mode(self) -> str:
-        if self.database_url.startswith("mysql"):
+        url = self.effective_database_url
+        if url.startswith("postgresql"):
+            return "postgresql"
+        if url.startswith("mysql"):
             return "mysql"
-        if self.database_url.startswith("sqlite"):
+        if self.database_url.strip().startswith("sqlite"):
             return "sqlite"
         return "sqlite_dev_fallback"
 
     @property
     def effective_database_url(self) -> str:
-        if self.database_url.strip():
-            return self.database_url.strip()
-        return "sqlite:///./campuscare_dev.db"
+        url = self.database_url.strip()
+        scheme, separator, address = url.partition("://")
+        if separator and scheme in {"postgres", "postgresql"}:
+            return "postgresql+psycopg://" + address
+        return url or "sqlite:///./campuscare_dev.db"
 
 
 settings = Settings()

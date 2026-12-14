@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: campuscare-judges-api
+    runtime: python
+    plan: free
+    region: singapore
+    autoDeployTrigger: "off"
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: python scripts/start_judges.py
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: AUTO_SEED_DEV
+        value: "false"
+      - key: CORS_ORIGINS
+        value: https://campuscare-judges.vercel.app
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: SIGNED_URL_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: CAMPUSCARE_JUDGE_BOOTSTRAP_URL
+        fromDatabase:
+          name: enterprise-it-copilot-demo-db
+          property: connectionString
+      - key: SAMPLE_DATA_PASSWORD
+        sync: false
+      - key: SAMPLE_STAFF_PASSWORD
+        sync: false
