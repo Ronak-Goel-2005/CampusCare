@@ -1,0 +1,1 @@
+# CampusCare FastAPI application package.

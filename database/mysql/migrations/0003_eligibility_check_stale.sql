@@ -1,0 +1,3 @@
+ALTER TABLE eligibility_checks
+    ADD COLUMN is_stale BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN stale_at DATETIME(6) NULL;
